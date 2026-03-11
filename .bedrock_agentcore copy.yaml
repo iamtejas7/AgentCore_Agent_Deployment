@@ -1,0 +1,27 @@
+default_agent: acmeco_customer_service
+agents:
+ acmeco_customer_service:
+   name: acmeco_customer_service
+   language: python
+   entrypoint: agent.py
+   deployment_type: direct_code_deploy
+   runtime_type: PYTHON_3_13
+   aws:
+     execution_role: arn:aws:iam::720412503242:role/AmazonBedrockAgentCoreSDKRuntime-us-east-2
+     execution_role_auto_create: false
+     account: '720412503242'
+     region: us-east-2
+     s3_auto_create: true
+     network_configuration:
+       network_mode: PUBLIC
+     protocol_configuration:
+       server_protocol: HTTP
+     observability:
+       enabled: true
+     lifecycle_configuration: {}
+   bedrock_agentcore: {}
+   codebuild: {}
+   memory:
+     mode: NO_MEMORY
+   identity: {}
+   aws_jwt: {}
